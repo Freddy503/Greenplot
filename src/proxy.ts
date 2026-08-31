@@ -81,6 +81,7 @@ const PUBLIC_API_PREFIXES = [
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const isApiRoute = pathname.startsWith('/api/')
 
   if (
     pathname.startsWith('/_next') ||
@@ -88,7 +89,7 @@ export function proxy(request: NextRequest) {
     pathname.startsWith('/icon') ||
     pathname.startsWith('/manifest') ||
     pathname.startsWith('/sw.js') ||
-    pathname.includes('.')
+    (!isApiRoute && pathname.includes('.'))
   ) {
     return NextResponse.next()
   }
